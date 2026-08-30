@@ -1,69 +1,148 @@
-import Image from "next/image";
+import Hero from "@/components/Hero";
+import RaceCarousel from "@/components/RaceCarousel";
+import GarageConsole from "@/components/GarageConsole";
+import FeaturedWorks from "@/components/FeaturedWorks";
+import Lab from "@/components/Lab";
+import SkillsMarquee from "@/components/SkillsMarquee";
+import AboutIntro from "@/components/AboutIntro";
+import WorkingPrinciples from "@/components/WorkingPrinciples";
+import ExtrasGrid from "@/components/ExtrasGrid";
+import ProjectGallery from "@/components/ProjectGallery";
+import Reveal from "@/components/Reveal";
+import { experience } from "@/data/experience";
+import { aboutGalleryImages } from "@/data/about-gallery";
+import { getAllProjects } from "@/lib/projects";
 
 export default function Home() {
+  const projects = getAllProjects();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <Hero />
+
+      <section id="experience">
+        <div className="container">
+          <Reveal className="sec-head">
+            <h2>Work Experience</h2>
+            <p className="sec-note">
+              {
+                "// 3 years of product experience across B2B and B2C, building 0→1 products, driving adoption and growth, and solving problems across different stages of the product lifecycle. Developing strong product fundamentals and problem solving."
+              }
+            </p>
+          </Reveal>
+          <RaceCarousel roles={experience} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section id="projects">
+        <div className="container">
+          <Reveal className="sec-head">
+            <h2>Projects</h2>
+            <p className="sec-note">
+              {
+                "// self-directed product builds, owned end to end. From identifying the problem to designing, building, and validating the solution."
+              }
+            </p>
+          </Reveal>
+          <GarageConsole projects={projects} />
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section id="featured-works">
+        <div className="container">
+          <Reveal className="sec-head">
+            <h2>Featured Works</h2>
+            <p className="sec-note">
+              {
+                "// a deeper dive into the thinking behind the work. Explore the perspective, decisions, and approach that shaped each solution."
+              }
+            </p>
+          </Reveal>
+          <Reveal>
+            <FeaturedWorks />
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="lab">
+        <div className="container">
+          <Reveal className="sec-head">
+            <h2>Lab</h2>
+            <p className="sec-note">
+              {
+                "// product ideas, AI experiments, and builds from the sandbox — where curiosity turns into something tangible."
+              }
+            </p>
+          </Reveal>
+          <Reveal>
+            <Lab />
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div className="container">
+          <Reveal className="sec-head">
+            <h2>Skills</h2>
+            <p className="sec-note">
+              {
+                "// what I've built over time, and what I bring to the table. The skills, instincts, and ways of working shaped through experience."
+              }
+            </p>
+          </Reveal>
+          <Reveal>
+            <SkillsMarquee />
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="about">
+        <div className="container">
+          <Reveal className="sec-head">
+            <h2>About Me</h2>
+            <p className="sec-note">
+              {"// the person behind the product — background, education, and what I do outside of shipping."}
+            </p>
+          </Reveal>
+          <Reveal>
+            <AboutIntro />
+          </Reveal>
+          <ExtrasGrid />
+          <Reveal>
+            <WorkingPrinciples />
+          </Reveal>
+          <Reveal>
+            <ProjectGallery images={aboutGalleryImages} />
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div className="container contact-final">
+          <Reveal>
+            <h2>
+              Ready when you are.
+              <br />
+              Let&apos;s talk.
+            </h2>
+            <p className="contact-info">
+              <a href="mailto:harshith_krovi@pg26.mesaschool.co">
+                harshith_krovi@pg26.mesaschool.co
+              </a>
+              <span className="mono">·</span>
+              <a href="tel:+917386035444">+91 73860 35444</a>
+            </p>
+            <div className="social-row">
+              <a href="https://linkedin.com" target="_blank" rel="noopener" className="nav-btn">
+                LinkedIn
+              </a>
+              <a href="/resume.pdf" target="_blank" rel="noopener" className="nav-btn">
+                Download Resume
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
   );
 }
