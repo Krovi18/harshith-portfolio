@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import ScrambleText from "./ScrambleText";
 import CountUp from "./CountUp";
 import type { Project } from "@/lib/projects";
@@ -46,6 +46,19 @@ export default function GarageConsole({ projects }: { projects: Project[] }) {
   const prev = () => hasPrev && goTo(active - 1, -1);
   const next = () => hasNext && goTo(active + 1, 1);
 
+  const [enableDrag, setEnableDrag] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setEnableDrag(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
+
+  const swipePower = (offset: number, velocity: number) => Math.abs(offset) * velocity;
+  const handleDragEnd = (_e: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    const power = swipePower(info.offset.x, info.velocity.x);
+    if ((info.offset.x < -60 || power < -10000) && hasNext) next();
+    else if ((info.offset.x > 60 || power > 10000) && hasPrev) prev();
+  };
+
   return (
     <div className="garage">
       <div className="garage-carousel">
@@ -57,13 +70,17 @@ export default function GarageConsole({ projects }: { projects: Project[] }) {
           <AnimatePresence mode="wait" custom={direction} initial={false}>
             <motion.div
               key={active}
-              className="garage-display"
+              className={`garage-display${enableDrag ? " draggable" : ""}`}
               custom={direction}
               variants={variants}
               initial="enter"
               animate="center"
               exit="exit"
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              drag={enableDrag ? "x" : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.18}
+              onDragEnd={handleDragEnd}
               style={{ "--project-accent": getProjectAccent(p.slug) } as React.CSSProperties}
             >
               <div className="gd-scan" />

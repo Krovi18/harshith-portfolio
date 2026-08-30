@@ -67,15 +67,24 @@ export default function Topbar() {
   }, [pathname]);
 
   const handleNavClick = (e: React.MouseEvent, link: NavLink) => {
+    setMenuOpen(false);
     if (pathname !== "/") return; // let Link navigate to "/" + hash normally
     e.preventDefault();
-    setMenuOpen(false);
     if (link.id === "home") {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     document.getElementById(link.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   return (
     <div
@@ -110,35 +119,32 @@ export default function Topbar() {
           Contact Me
         </Link>
         <button
-          className="nav-toggle"
+          className={`nav-toggle${menuOpen ? " open" : ""}`}
           aria-label="Menu"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
           onClick={() => setMenuOpen((v) => !v)}
         >
           <span />
         </button>
       </div>
-      {menuOpen && (
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            position: "fixed",
-            top: 64,
-            left: 0,
-            right: 0,
-            background: "#000",
-            borderBottom: "1px solid var(--line)",
-            padding: "24px 40px",
-            gap: 20,
-          }}
-        >
-          {NAV_LINKS.map((link) => (
-            <Link key={link.id} href={link.href} onClick={(e) => handleNavClick(e, link)}>
-              {link.label}
-            </Link>
-          ))}
-        </div>
-      )}
+      <div
+        className={`mobile-menu-backdrop${menuOpen ? " open" : ""}`}
+        onClick={() => setMenuOpen(false)}
+        aria-hidden="true"
+      />
+      <div id="mobile-menu" className={`mobile-menu${menuOpen ? " open" : ""}`} aria-hidden={!menuOpen}>
+        {NAV_LINKS.map((link) => (
+          <Link
+            key={link.id}
+            href={link.href}
+            onClick={(e) => handleNavClick(e, link)}
+            tabIndex={menuOpen ? 0 : -1}
+          >
+            {link.label}
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }

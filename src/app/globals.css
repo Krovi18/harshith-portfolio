@@ -16,6 +16,14 @@
   --neon-purple: #a855f7;
   --neon-red: #ff3b3b;
   --neon-blue: #3b9eff;
+
+  /* Breakpoint reference (documentation only). CSS custom properties can't
+     be used inside @media conditions, so these do NOT drive any query below
+     — they exist so new rules pick an existing tier instead of a new one.
+     Keep literal px values in the @media rules in sync with these manually. */
+  --bp-sm: 560px; /* small phones — e.g. .lab-tile 100%, .gallery-tile 200px */
+  --bp-md: 760px; /* phones/small tablets — e.g. .race-hero-card, .garage-display, .about-intro */
+  --bp-lg: 920px; /* nav collapse — .topbar nav → hamburger */
 }
 
 @theme inline {
@@ -328,12 +336,22 @@ a {
   width: 16px;
   height: 1px;
   background: var(--white);
+  transition: transform 0.25s ease, opacity 0.2s ease, background 0.2s ease;
 }
 .nav-toggle span::before {
   transform: translateY(-5px);
 }
 .nav-toggle span::after {
   transform: translateY(5px);
+}
+.nav-toggle.open span {
+  background: transparent;
+}
+.nav-toggle.open span::before {
+  transform: translateY(0) rotate(45deg);
+}
+.nav-toggle.open span::after {
+  transform: translateY(0) rotate(-45deg);
 }
 @media (max-width: 920px) {
   .topbar nav {
@@ -345,6 +363,42 @@ a {
   .topbar-right .nav-btn.filled {
     padding: 10px 12px;
   }
+}
+
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 64px 0 0 0;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 40;
+}
+.mobile-menu-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mobile-menu {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  background: #000;
+  border-bottom: 1px solid var(--line);
+  padding: 24px 40px;
+  gap: 20px;
+  transform: translateY(-12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  z-index: 41;
+}
+.mobile-menu.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* ================= HERO ================= */
@@ -884,6 +938,13 @@ section {
   border-color: var(--white);
   background: rgba(245, 245, 245, 0.06);
 }
+/* On touch devices the card itself is swipeable (see .draggable), so the
+   arrows are redundant and — worse — squeeze the card so narrow that its
+   content overflows. Hide them whenever drag is active. */
+.garage-carousel:has(.draggable) .race-arrow,
+.race-carousel:has(.draggable) .race-arrow {
+  display: none;
+}
 .race-arrow:disabled {
   opacity: 0.25;
   cursor: default;
@@ -900,6 +961,13 @@ section {
   border-left-width: 4px;
   padding: 32px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 60%);
+  touch-action: pan-y;
+}
+.race-hero-card.draggable {
+  cursor: grab;
+}
+.race-hero-card.draggable:active {
+  cursor: grabbing;
 }
 .race-hero-card.blue {
   border-left-color: var(--lap-blue);
@@ -1049,6 +1117,11 @@ section {
   font-weight: 500;
   white-space: nowrap;
 }
+@media (max-width: 760px) {
+  .grid-bullet .metric {
+    white-space: normal;
+  }
+}
 .chip {
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 11px;
@@ -1082,6 +1155,18 @@ section {
   overflow: hidden;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 60%);
   box-shadow: -6px 0 20px -8px var(--project-accent, var(--neon-orange));
+  touch-action: pan-y;
+}
+.garage-display.draggable {
+  cursor: grab;
+}
+.garage-display.draggable:active {
+  cursor: grabbing;
+}
+@media (max-width: 760px) {
+  .garage-display {
+    padding: 24px;
+  }
 }
 .gd-scan {
   position: absolute;
@@ -1806,6 +1891,9 @@ section {
   .skills-row-label {
     padding-left: 0;
   }
+  .skills-track-wrap {
+    width: 100%;
+  }
 }
 
 /* ===== About Me — working principles ===== */
@@ -1900,7 +1988,8 @@ section {
   width: max-content;
   animation: galleryScroll 50s linear infinite;
 }
-.gallery-marquee-wrap:hover .gallery-track {
+.gallery-marquee-wrap:hover .gallery-track,
+.gallery-track.paused {
   animation-play-state: paused;
 }
 .gallery-tile {

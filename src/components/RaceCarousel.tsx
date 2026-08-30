@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import type { ExperienceRole } from "@/data/experience";
 
 const variants = {
@@ -24,6 +24,19 @@ export default function RaceCarousel({ roles }: { roles: ExperienceRole[] }) {
   const jumpTo = (i: number) => {
     if (i === active) return;
     goTo(i, i > active ? 1 : -1);
+  };
+
+  const [enableDrag, setEnableDrag] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setEnableDrag(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
+
+  const swipePower = (offset: number, velocity: number) => Math.abs(offset) * velocity;
+  const handleDragEnd = (_e: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    const power = swipePower(info.offset.x, info.velocity.x);
+    if ((info.offset.x < -60 || power < -10000) && hasNext) next();
+    else if ((info.offset.x > 60 || power > 10000) && hasPrev) prev();
   };
 
   return (
@@ -56,13 +69,17 @@ export default function RaceCarousel({ roles }: { roles: ExperienceRole[] }) {
           <AnimatePresence mode="wait" custom={direction} initial={false}>
             <motion.div
               key={active}
-              className={`race-hero-card ${role.type}`}
+              className={`race-hero-card ${role.type}${enableDrag ? " draggable" : ""}`}
               custom={direction}
               variants={variants}
               initial="enter"
               animate="center"
               exit="exit"
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              drag={enableDrag ? "x" : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.18}
+              onDragEnd={handleDragEnd}
             >
               <div className="race-hero-top">
                 <div className={`grid-logo ${role.type}-hover`} title={role.co}>
