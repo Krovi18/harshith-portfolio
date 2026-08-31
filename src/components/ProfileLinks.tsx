@@ -5,7 +5,7 @@ import { useState } from "react";
 
 const EMAIL = "harshith_krovi@pg26.mesaschool.co";
 const PHONE = "+91 73860 35444";
-const LINKEDIN_URL = "https://linkedin.com";
+const LINKEDIN_URL = "https://www.linkedin.com/in/harshith-krovi-2057b1219/";
 
 function LinkedInIcon() {
   return (

@@ -133,7 +133,7 @@ export default function Home() {
               <a href="tel:+917386035444">+91 73860 35444</a>
             </p>
             <div className="social-row">
-              <a href="https://linkedin.com" target="_blank" rel="noopener" className="nav-btn">
+              <a href="https://www.linkedin.com/in/harshith-krovi-2057b1219/" target="_blank" rel="noopener" className="nav-btn">
                 LinkedIn
               </a>
               <a href="/resume.pdf" target="_blank" rel="noopener" className="nav-btn">
