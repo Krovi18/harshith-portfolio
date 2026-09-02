@@ -4,6 +4,8 @@ import matter from "gray-matter";
 
 const PROJECTS_DIR = path.join(process.cwd(), "content/projects");
 
+const PROJECT_ORDER = ["medora-ai", "headout", "sipnova"];
+
 export interface ProjectStat {
   target: number;
   suffix: string;
@@ -34,10 +36,12 @@ function readProjectFile(slug: string): Project {
 }
 
 export function getAllProjectSlugs(): string[] {
-  return fs
+  const slugs = fs
     .readdirSync(PROJECTS_DIR)
     .filter((f) => f.endsWith(".mdx"))
     .map((f) => f.replace(/\.mdx$/, ""));
+
+  return slugs.sort((a, b) => PROJECT_ORDER.indexOf(a) - PROJECT_ORDER.indexOf(b));
 }
 
 export function getAllProjects(): Project[] {
